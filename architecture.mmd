@@ -1,0 +1,31 @@
+graph TD
+    A[Apify Scheduler] -- Triggers every 15 mins --> B(Supplier Stock Alert Actor);
+    B -- Reads input --> C{Input Schema};
+    C -- Contains --> D[Supplier URLs, Stock Selector];
+    C -- Contains --> E[Google Ads Credentials];
+    C -- Contains --> F[SKU to AdGroup Mapping];
+
+    B -- Uses --> G(CheerioCrawler);
+    G -- Scrapes --> H[Supplier Websites];
+    H -- Returns stock level --> G;
+
+    B -- Uses --> I(Google Ads Manager);
+    I -- Pauses/Enables Ads --> J[Google Ads API];
+
+    B -- Uses --> K(State Manager);
+    K -- Reads/Writes state --> L[Apify Key-Value Store];
+
+    subgraph Actor Logic
+        B;
+        G;
+        I;
+        K;
+    end
+
+
+    subgraph External Services
+        A;
+        H;
+        J;
+        L;
+    end

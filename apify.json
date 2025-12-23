@@ -1,0 +1,7 @@
+{
+  "name": "supplier-stock-alert",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "env": null,
+  "template": "js-start"
+}

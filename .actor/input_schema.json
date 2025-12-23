@@ -1,0 +1,134 @@
+{
+  "title": "Supplier Stock Alert Actor Input",
+  "description": "Configure the actor to monitor supplier inventory and manage Google Ads based on stock levels.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "products": {
+      "title": "Products to Monitor",
+      "type": "array",
+      "description": "List of products with their URLs, SKUs, and stock selectors to monitor.",
+      "prefill": [
+        {
+          "sku": "PRODUCT-001",
+          "url": "https://example-supplier.com/product/001",
+          "stockSelector": ".stock-count",
+          "adGroupId": "123456789"
+        }
+      ],
+      "editor": "json",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "Unique product SKU identifier"
+          },
+          "url": {
+            "type": "string",
+            "description": "URL of the product page to scrape for stock"
+          },
+          "stockSelector": {
+            "type": "string",
+            "description": "CSS selector to find the stock count element"
+          },
+          "adGroupId": {
+            "type": "string",
+            "description": "Google Ads Ad Group ID for this product"
+          },
+          "stockRegex": {
+            "type": "string",
+            "description": "Optional regex pattern to extract stock number from text"
+          }
+        },
+        "required": ["sku", "url", "stockSelector", "adGroupId"]
+      }
+    },
+    "stockThreshold": {
+      "title": "Stock Threshold",
+      "type": "integer",
+      "description": "Pause ads when stock falls below this number. Default is 5 units.",
+      "default": 5,
+      "minimum": 0,
+      "maximum": 1000,
+      "editor": "number"
+    },
+    "googleAdsClientId": {
+      "title": "Google Ads Client ID",
+      "type": "string",
+      "description": "OAuth2 Client ID from Google Cloud Console",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "googleAdsClientSecret": {
+      "title": "Google Ads Client Secret",
+      "type": "string",
+      "description": "OAuth2 Client Secret from Google Cloud Console",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "googleAdsDeveloperToken": {
+      "title": "Google Ads Developer Token",
+      "type": "string",
+      "description": "Developer token from Google Ads API Center",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "googleAdsRefreshToken": {
+      "title": "Google Ads Refresh Token",
+      "type": "string",
+      "description": "OAuth2 refresh token for Google Ads API access",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "googleAdsCustomerId": {
+      "title": "Google Ads Customer ID",
+      "type": "string",
+      "description": "Google Ads account customer ID (without dashes)",
+      "editor": "textfield",
+      "pattern": "^[0-9]{10}$"
+    },
+    "googleAdsLoginCustomerId": {
+      "title": "Google Ads Login Customer ID (Optional)",
+      "type": "string",
+      "description": "Manager account ID if using a manager account (without dashes)",
+      "editor": "textfield",
+      "pattern": "^[0-9]{10}$"
+    },
+    "enableNotifications": {
+      "title": "Enable Notifications",
+      "type": "boolean",
+      "description": "Send notifications when ads are paused or enabled",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "webhookUrl": {
+      "title": "Webhook URL (Optional)",
+      "type": "string",
+      "description": "URL to send webhook notifications (Slack, Discord, etc.)",
+      "editor": "textfield"
+    },
+    "dryRun": {
+      "title": "Dry Run Mode",
+      "type": "boolean",
+      "description": "If enabled, the actor will not actually pause/enable ads, only log what it would do",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Proxy settings for web scraping",
+      "editor": "proxy",
+      "sectionCaption": "Proxy settings"
+    }
+  },
+  "required": [
+    "products",
+    "googleAdsClientId",
+    "googleAdsClientSecret",
+    "googleAdsDeveloperToken",
+    "googleAdsRefreshToken",
+    "googleAdsCustomerId"
+  ]
+}

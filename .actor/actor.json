@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "name": "supplier-stock-alert",
+  "title": "Supplier Stock Alert",
+  "description": "Monitors supplier inventory every 15 minutes and auto-pauses Google Ads SKUs when stock falls below threshold. Prevents wasted ad spend on out-of-stock products.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "keyValueStores": [
+      {
+        "name": "supplier-stock-state",
+        "description": "Stores the actor state including stock levels and ad statuses"
+      }
+    ]
+  }
+}
